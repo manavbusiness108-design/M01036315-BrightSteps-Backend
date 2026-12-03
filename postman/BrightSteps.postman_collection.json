@@ -21,7 +21,33 @@
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"At least 10 lessons returned\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.length).to.be.at.least(10);",
+              "});",
+              "",
+              "pm.test(\"Lesson contains required properties\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json[0]).to.have.property(\"topic\");",
+              "    pm.expect(json[0]).to.have.property(\"location\");",
+              "    pm.expect(json[0]).to.have.property(\"price\");",
+              "    pm.expect(json[0]).to.have.property(\"space\");",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "POST New Order",
@@ -140,10 +166,30 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/images/maths.jpg",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "images",
+            "maths.jpg"
+          ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Image found successfully\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "GET Missing Image",
@@ -151,10 +197,30 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/images/unknown.jpg",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "images",
+            "unknown.jpg"
+          ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing image returns 404\", function() {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "GET All Teachers",
@@ -162,10 +228,41 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/teachers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "teachers"
+          ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Five teachers returned\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.length).to.equal(5);",
+              "});",
+              "",
+              "pm.test(\"Teacher has required information\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json[0]).to.have.property(\"firstName\");",
+              "    pm.expect(json[0]).to.have.property(\"lastName\");",
+              "    pm.expect(json[0]).to.have.property(\"lessonIDs\");",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "GET Lesson Enrolment",
