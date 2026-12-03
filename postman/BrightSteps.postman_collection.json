@@ -151,6 +151,70 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "GET All Teachers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Lesson Enrolment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Correct lesson ID returned\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.lessonID).to.equal(1001);",
+              "});",
+              "",
+              "pm.test(\"Valid enrolment number returned\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.enrolment).to.be.a(\"number\");",
+              "    pm.expect(json.enrolment).to.be.at.least(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/enrolment/1001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "enrolment",
+            "1001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Search Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ]
 }
