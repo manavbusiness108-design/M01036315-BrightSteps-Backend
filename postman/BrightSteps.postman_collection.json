@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "2c54373a-6184-48b0-9e7f-087c769f838a",
+    "name": "BrightSteps API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60718838"
+  },
+  "item": [
+    {
+      "name": "GET All Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/lessons",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "lessons"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST New Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Order submitted successfully\", function() {",
+              "    var json = pm.response.json();",
+              "",
+              "    pm.expect(json.message).to.equal(",
+              "        \"Order submitted successfully!\"",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"PostmanTest\",\r\n    \"phone\": \"07123456789\",\r\n    \"lessonIDs\": [1001, 1002],\r\n    \"spaces\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/orders",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Lesson",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Database update acknowledged\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.acknowledged).to.equal(true);",
+              "});",
+              "",
+              "pm.test(\"One lesson matched\", function() {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.matchedCount).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"price\": 45,\r\n    \"space\": 4\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/lessons/{{lesson_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "lessons",
+            "{{lesson_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Existing Image",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Missing Image",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
