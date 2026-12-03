@@ -128,8 +128,9 @@ app.post("/orders", async function(request, response) {
     console.log(result);
 
     response.json({
-        message: "Order submitted successfully!"
-    });
+    acknowledged: result.acknowledged,
+    message: "Order submitted successfully!"
+});
 
 });
 
