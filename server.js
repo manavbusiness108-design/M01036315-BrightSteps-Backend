@@ -1,9 +1,107 @@
+
 var express = require("express");
+var cors = require("cors");
+
 var app = express();
+
+app.use(cors());
+
+var lessons = [
+    {
+        id: 1001,
+        topic: "Mathematics",
+        location: "Hendon",
+        price: 40,
+        space: 5,
+        image: "images/maths.jpg",
+        imageAlt: "Mathematics lesson"
+    },
+    {
+        id: 1002,
+        topic: "Computer Science",
+        location: "Colindale",
+        price: 55,
+        space: 5,
+        image: "images/computer.jpg",
+        imageAlt: "Computer Science lesson"
+    },
+    {
+        id: 1003,
+        topic: "English",
+        location: "Camden",
+        price: 35,
+        space: 5,
+        image: "images/english.jpg",
+        imageAlt: "English lesson"
+    },
+    {
+        id: 1004,
+        topic: "Physics",
+        location: "Wembley",
+        price: 45,
+        space: 5,
+        image: "images/physics.jpg",
+        imageAlt: "Physics lesson"
+    },
+    {
+        id: 1005,
+        topic: "Chemistry",
+        location: "Barnet",
+        price: 50,
+        space: 5,
+        image: "images/chemistry.jpg",
+        imageAlt: "Chemistry lesson"
+    },
+    {
+        id: 1006,
+        topic: "Art",
+        location: "Finchley",
+        price: 30,
+        space: 5,
+        image: "images/art.jpg",
+        imageAlt: "Art lesson"
+    },
+    {
+        id: 1007,
+        topic: "Music",
+        location: "Harrow",
+        price: 60,
+        space: 5,
+        image: "images/music.jpg",
+        imageAlt: "Music lesson"
+    },
+    {
+        id: 1008,
+        topic: "Football",
+        location: "Brent Cross",
+        price: 25,
+        space: 5,
+        image: "images/football.jpg",
+        imageAlt: "Football lesson"
+    },
+    {
+        id: 1009,
+        topic: "Robotics",
+        location: "Golders Green",
+        price: 65,
+        space: 5,
+        image: "images/robotics.jpg",
+        imageAlt: "Robotics lesson"
+    },
+    {
+        id: 1010,
+        topic: "French",
+        location: "Edgware",
+        price: 38,
+        space: 5,
+        image: "images/french.jpg",
+        imageAlt: "French lesson"
+    }
+];
 
 app.use(function(request, response) {
     console.log("In comes a request to: " + request.url);
-    response.end("Hello, world!");
+    response.json(lessons);
 });
 
 app.listen(3000, function() {
