@@ -1,10 +1,24 @@
-
 var express = require("express");
 var cors = require("cors");
+var path = require("path");
 
 var app = express();
 
+app.use(function(request, response, next) {
+    console.log(request.method + " " + request.url);
+    next();
+});
+
 app.use(cors());
+app.use(express.json());
+
+var publicPath = path.resolve(__dirname, "staticFiles");
+
+app.use("/images", express.static(publicPath));
+
+app.use("/images", function(request, response) {
+    response.status(404).send("Image not found!");
+});
 
 var lessons = [
     {
@@ -99,9 +113,26 @@ var lessons = [
     }
 ];
 
-app.use(function(request, response) {
-    console.log("In comes a request to: " + request.url);
+app.get("/lessons", function(request, response) {
     response.json(lessons);
+});
+
+app.post("/orders", function(request, response) {
+    var order = request.body;
+
+    console.log("Order received");
+    console.log("Name: " + order.name);
+    console.log("Phone: " + order.phone);
+    console.log("Lesson IDs: " + order.lessonIDs);
+    console.log("Number of spaces: " + order.spaces);
+
+    response.json({
+        message: "Order received successfully!"
+    });
+});
+
+app.use(function(request, response) {
+    response.status(404).send("Page not found!");
 });
 
 app.listen(3000, function() {
