@@ -82,6 +82,35 @@ app.get("/teachers", async function(request, response) {
 
 });
 
+app.get("/enrolment/:lessonid", async function(request, response) {
+
+    let lessonID = Number(request.params.lessonid);
+
+    let collection = await db.collection("orders");
+
+    let orders = await collection.find({}).toArray();
+
+    let enrolment = 0;
+
+    for (let i = 0; i < orders.length; i++) {
+
+        for (let j = 0; j < orders[i].lessonIDs.length; j++) {
+
+            if (orders[i].lessonIDs[j] === lessonID) {
+                enrolment++;
+            }
+
+        }
+
+    }
+
+    response.json({
+        lessonID: lessonID,
+        enrolment: enrolment
+    });
+
+});
+
 app.post("/orders", async function(request, response) {
 
     var order = request.body;
