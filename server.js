@@ -44,6 +44,34 @@ app.get("/lessons", async function(request, response) {
 
 });
 
+app.get("/search/:keyword", async function(request, response) {
+
+    let keyword = request.params.keyword.toLowerCase();
+
+    let collection = await db.collection("lessons");
+
+    let lessons = await collection.find({}).toArray();
+
+    let results = [];
+
+    for (let i = 0; i < lessons.length; i++) {
+
+        let lesson = lessons[i];
+
+        if (
+            lesson.topic.toLowerCase().includes(keyword) ||
+            lesson.location.toLowerCase().includes(keyword) ||
+            String(lesson.price).includes(keyword) ||
+            String(lesson.space).includes(keyword)
+        ) {
+            results.push(lesson);
+        }
+    }
+
+    response.send(results);
+
+});
+
 app.post("/orders", async function(request, response) {
 
     var order = request.body;
