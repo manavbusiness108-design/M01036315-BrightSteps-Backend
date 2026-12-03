@@ -72,6 +72,16 @@ app.get("/search/:keyword", async function(request, response) {
 
 });
 
+app.get("/teachers", async function(request, response) {
+
+    let collection = await db.collection("teachers");
+
+    let results = await collection.find({}).toArray();
+
+    response.send(results);
+
+});
+
 app.post("/orders", async function(request, response) {
 
     var order = request.body;
